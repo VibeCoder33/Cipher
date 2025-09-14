@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{C!PHER} | Coding & Community</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;700&family=Fira+Code:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Styles -->
+    <style>
+      /* Define brand colors and fonts for easier use */
+      :root {
+        --brand-yellow: #ffd900;
+        --brand-dark: #070706;
+        --brand-violet: #4400cc;
+        --brand-pink: #d14081;
+        --brand-light: #f4f4f9;
+        --font-heading: "Poppins", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "Fira Code", monospace;
+      }
+
+      /* Apply dynamic background and fonts */
+      body {
+        background: linear-gradient(
+          220deg,
+          var(--brand-dark),
+          #0a011a,
+          var(--brand-dark)
+        );
+        background-size: 200% 200%;
+        animation: background-pan 25s ease infinite;
+        color: var(--brand-light);
+        font-family: var(--font-body);
+      }
+
+      @keyframes background-pan {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Heading font */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-heading);
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      /* Hero section canvas for new animation */
+      #hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      /* Enhanced glassmorphism effect */
+      .glass-card {
+        background: rgba(16, 16, 18, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        /* Transition is now handled by GSAP */
+      }
+
+      /* Nav link hover effect */
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--brand-yellow);
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover {
+        color: var(--brand-yellow);
+      }
+      .nav-link:hover:after {
+        width: 100%;
+      }
+
+      /* Team Carousel Animation */
+      .team-carousel-container {
+        width: 100%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 15%,
+          black 85%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 15%,
+          black 85%,
+          transparent
+        );
+      }
+      .team-carousel {
+        display: flex;
+        width: max-content;
+        animation: scroll 45s linear infinite;
+      }
+      .team-carousel:hover {
+        animation-play-state: paused;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .team-member-card {
+        transition: transform 0.3s ease;
+      }
+      .team-member-card:hover {
+        transform: scale(1.05);
+      }
+
+      /* Smoother scroll-triggered fade-in animation */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1s cubic-bezier(0.645, 0.045, 0.355, 1),
+          transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+      }
+      .fade-in-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Timeline Path styles */
+      .timeline-item {
+        position: relative;
+        padding-bottom: 2.5rem;
+        padding-left: 2.5rem;
+      }
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        top: 0.75rem;
+        width: 2px;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+      .timeline-dot {
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 9999px;
+        background-color: var(--brand-dark);
+        border: 3px solid var(--brand-yellow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      /* Section Glow Effect */
+      .section-glow {
+        position: relative;
+      }
+      .section-glow::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 1px;
+        background: radial-gradient(
+          circle,
+          rgba(68, 0, 204, 0.5) 0%,
+          rgba(68, 0, 204, 0) 70%
+        );
+      }
+
+      /* FAQ Accordion Styles */
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+      }
+      .accordion-button svg {
+        transition: transform 0.3s ease;
+      }
+
+      /* Background Animated Shapes */
+      #background-animations {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        z-index: 1; /* Above spotlight, below content */
+        pointer-events: none;
+      }
+      .bg-shape {
+        position: absolute;
+        opacity: 0; /* Start with 0 opacity */
+        color: var(--brand-violet);
+        font-size: 3rem;
+        font-family: var(--font-mono);
+      }
+      .bg-shape.diamond {
+        width: 40px;
+        height: 80px;
+        background-color: var(--brand-pink);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      }
+
+      /* New Mouse Spotlight Effect */
+      #mouse-spotlight {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(
+          600px at var(--mouse-x) var(--mouse-y),
+          rgba(68, 0, 204, 0.15),
+          transparent 80%
+        );
+        z-index: 0; /* Behind everything */
+        pointer-events: none;
+        transition: background 0.2s ease-out; /* Smooth transitions */
+      }
+
+      /* Text Glow Effect */
+      .text-glow {
+        text-shadow: 0 0 12px rgba(255, 217, 0, 0.5),
+          0 0 20px rgba(255, 217, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden antialiased">
+    <!-- New Background Effect Layers -->
+    <div id="mouse-spotlight"></div>
+    <div id="background-animations"></div>
+
+    <!-- Header -->
+    <header
+      id="header"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"
+    >
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#home"
+          class="text-3xl font-bold text-[var(--brand-yellow)] font-mono text-glow"
+          >{C!PHER}</a
+        >
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="nav-link text-white font-semibold">About</a>
+          <a href="#path" class="nav-link text-white font-semibold">Journey</a>
+          <a href="#events" class="nav-link text-white font-semibold">Events</a>
+          <a href="#resources" class="nav-link text-white font-semibold"
+            >Resources</a
+          >
+          <a href="#team" class="nav-link text-white font-semibold">Team</a>
+        </div>
+        <button
+          id="login-register-btn-desktop"
+          class="hidden md:block bg-[var(--brand-yellow)] text-[var(--brand-dark)] font-bold py-2 px-6 rounded-lg hover:bg-yellow-300 transition-colors"
+        >
+          Join Us
+        </button>
+        <div class="md:hidden">
+          <button id="mobile-menu-button" class="text-white focus:outline-none">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-4 6h10"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-black/95 z-40 hidden md:hidden flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300"
+    >
+      <button id="close-mobile-menu" class="absolute top-6 right-6 text-white">
+        <svg
+          class="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+      </button>
+      <a href="#about" class="mobile-nav-link text-3xl font-bold text-white"
+        >About</a
+      >
+      <a href="#path" class="mobile-nav-link text-3xl font-bold text-white"
+        >Journey</a
+      >
+      <a href="#events" class="mobile-nav-link text-3xl font-bold text-white"
+        >Events</a
+      >
+      <a href="#resources" class="mobile-nav-link text-3xl font-bold text-white"
+        >Resources</a
+      >
+      <a href="#team" class="mobile-nav-link text-3xl font-bold text-white"
+        >Team</a
+      >
+      <button
+        id="login-register-btn-mobile"
+        class="mt-4 bg-[var(--brand-yellow)] text-[var(--brand-dark)] font-bold py-3 px-8 rounded-lg text-xl"
+      >
+        Join Us
+      </button>
+    </div>
+
+    <main class="relative z-10">
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="h-screen w-full relative flex items-center justify-center overflow-hidden"
+      >
+        <canvas id="hero-canvas"></canvas>
+        <div class="z-10 text-center relative px-4">
+          <h1
+            class="text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] font-extrabold text-white tracking-tighter"
+            style="text-shadow: 0 0 30px rgba(255, 217, 0, 0.4)"
+          >
+            CIPHER
+          </h1>
+          <p
+            class="text-lg md:text-2xl text-gray-300 mt-4 max-w-3xl mx-auto font-mono"
+          >
+            A community to learn, build, and innovate with code.
+          </p>
+        </div>
+      </section>
+
+      <!-- Who We Are Section -->
+      <section
+        id="about"
+        class="py-24 lg:py-40 container mx-auto px-6 section-glow"
+      >
+        <div class="text-center max-w-4xl mx-auto">
+          <h2 class="text-4xl lg:text-5xl font-bold fade-in-up">
+            We Are The Architects of
+            <span class="text-[var(--brand-yellow)] text-glow">Tomorrow</span>
+          </h2>
+          <p
+            class="text-lg lg:text-xl text-gray-300 mt-6 fade-in-up"
+            style="transition-delay: 200ms"
+          >
+            CIPHER is more than just a club; it's a launchpad for aspiring tech
+            innovators. We provide a dynamic environment where students can
+            explore the vast world of technology, develop practical skills, and
+            collaborate on projects that matter. Our mission is to bridge the
+            gap between academic theory and real-world application.
+          </p>
+        </div>
+      </section>
+
+      <!-- Why Join Us Section -->
+      <section id="why-join" class="py-24 lg:py-40 bg-black/20 section-glow">
+        <div class="container mx-auto px-6">
+          <h2
+            class="text-center text-4xl lg:text-5xl font-bold mb-16 fade-in-up"
+          >
+            Why Join
+            <span class="text-[var(--brand-yellow)] text-glow">{C!PHER}?</span>
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass-card card-hover-effect p-8 rounded-xl fade-in-up">
+              <h3
+                class="text-2xl font-bold text-[var(--brand-yellow)] text-glow"
+              >
+                Project-Based Learning
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Move beyond theory. Build a portfolio of real-world projects
+                that showcase your skills to potential employers and
+                collaborators.
+              </p>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-8 rounded-xl fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <h3
+                class="text-2xl font-bold text-[var(--brand-yellow)] text-glow"
+              >
+                Exclusive Networking
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Connect with industry professionals, guest speakers, and a
+                diverse community of passionate peers who share your drive and
+                ambition.
+              </p>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-8 rounded-xl fade-in-up"
+              style="transition-delay: 400ms"
+            >
+              <h3
+                class="text-2xl font-bold text-[var(--brand-yellow)] text-glow"
+              >
+                Career Acceleration
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Gain access to career workshops, resume reviews, and internship
+                opportunities curated specifically for our members.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Path Section -->
+      <section
+        id="path"
+        class="py-24 lg:py-40 container mx-auto px-6 section-glow"
+      >
+        <div class="text-center max-w-4xl mx-auto">
+          <h2 class="text-4xl lg:text-5xl font-bold mb-20 fade-in-up">
+            Your Journey with
+            <span class="text-[var(--brand-yellow)] text-glow">Us</span>
+          </h2>
+        </div>
+        <div class="max-w-2xl mx-auto">
+          <div class="timeline-item fade-in-up">
+            <div class="timeline-dot"></div>
+            <h3 class="text-2xl font-bold text-[var(--brand-yellow)] text-glow">
+              1. Explore
+            </h3>
+            <p class="mt-2 text-gray-300">
+              Begin your journey by exploring various tech domains through our
+              introductory workshops and info sessions. Find your passion,
+              whether it's web development, AI, or cybersecurity, and connect
+              with like-minded beginners.
+            </p>
+          </div>
+          <div class="timeline-item fade-in-up">
+            <div class="timeline-dot"></div>
+            <h3 class="text-2xl font-bold text-[var(--brand-yellow)] text-glow">
+              2. Learn
+            </h3>
+            <p class="mt-2 text-gray-300">
+              Dive deeper with our structured learning paths and resource
+              guides. Participate in hands-on sessions, access curated courses,
+              and learn from experienced mentors who are dedicated to your
+              growth.
+            </p>
+          </div>
+          <div class="timeline-item fade-in-up">
+            <div class="timeline-dot"></div>
+            <h3 class="text-2xl font-bold text-[var(--brand-yellow)] text-glow">
+              3. Build
+            </h3>
+            <p class="mt-2 text-gray-300">
+              Apply your knowledge by collaborating on exciting group projects
+              and participating in hackathons. This is where theory meets
+              practice, and you'll build a tangible portfolio that demonstrates
+              your skills.
+            </p>
+          </div>
+          <div class="timeline-item fade-in-up">
+            <div class="timeline-dot"></div>
+            <h3 class="text-2xl font-bold text-[var(--brand-yellow)] text-glow">
+              4. Lead
+            </h3>
+            <p class="mt-2 text-gray-300">
+              Step up and take initiative. Lead a project team, mentor new
+              members, or help organize an event. Develop crucial leadership
+              skills that will set you apart in your future career and
+              contribute back to the community.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources Section -->
+      <section id="resources" class="py-24 lg:py-40 bg-black/20 section-glow">
+        <div class="container mx-auto px-6">
+          <h2
+            class="text-center text-4xl lg:text-5xl font-bold mb-16 fade-in-up"
+          >
+            Unlock Your Potential with Our
+            <span class="text-[var(--brand-yellow)] text-glow">Resources</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop"
+                alt="Web Development"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">Full-Stack Web Dev</h3>
+                <p class="mt-2 text-gray-400">
+                  Master React, Node.js, and more to build modern web apps.
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=2020&auto=format&fit=crop"
+                alt="AI/ML"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">AI & Machine Learning</h3>
+                <p class="mt-2 text-gray-400">
+                  Dive into neural networks, Python, and data science.
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+              style="transition-delay: 400ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=1974&auto=format&fit=crop"
+                alt="Mobile Development"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">Mobile App Dev</h3>
+                <p class="mt-2 text-gray-400">
+                  Build native apps for iOS and Android with Flutter.
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+                alt="Cybersecurity"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">Cybersecurity Essentials</h3>
+                <p class="mt-2 text-gray-400">
+                  Learn ethical hacking and defense mechanisms.
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2069&auto=format&fit=crop"
+                alt="Cloud Computing"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">Cloud Computing</h3>
+                <p class="mt-2 text-gray-400">
+                  Explore AWS, Docker, and scalable infrastructure.
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-lg overflow-hidden card-hover-effect fade-in-up"
+              style="transition-delay: 400ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop"
+                alt="Data Structures & Algorithms"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-2xl font-bold">DSA Mastery</h3>
+                <p class="mt-2 text-gray-400">
+                  Sharpen your problem-solving skills for interviews.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events Section -->
+      <section id="events" class="py-24 lg:py-40 section-glow">
+        <div class="container mx-auto px-6">
+          <h2
+            class="text-center text-4xl lg:text-5xl font-bold mb-16 fade-in-up"
+          >
+            Upcoming
+            <span class="text-[var(--brand-yellow)] text-glow">Events</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl text-center flex flex-col items-center fade-in-up"
+            >
+              <div class="text-2xl font-bold text-[var(--brand-yellow)]">
+                SEP
+              </div>
+              <div class="text-5xl font-extrabold">28</div>
+              <h3 class="text-xl font-bold mt-4">Hackathon 2025</h3>
+              <p class="text-gray-400 mt-2 flex-grow">
+                A 24-hour coding competition to build innovative solutions.
+              </p>
+              <button
+                class="mt-4 w-full bg-transparent border-2 border-[var(--brand-yellow)] text-[var(--brand-yellow)] font-bold py-2 px-4 rounded-lg hover:bg-[var(--brand-yellow)] hover:text-black transition-colors"
+              >
+                Learn More
+              </button>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl text-center flex flex-col items-center fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <div class="text-2xl font-bold text-[var(--brand-yellow)]">
+                OCT
+              </div>
+              <div class="text-5xl font-extrabold">12</div>
+              <h3 class="text-xl font-bold mt-4">UI/UX Design Workshop</h3>
+              <p class="text-gray-400 mt-2 flex-grow">
+                Deep dive into Figma and modern design principles.
+              </p>
+              <button
+                class="mt-4 w-full bg-transparent border-2 border-[var(--brand-yellow)] text-[var(--brand-yellow)] font-bold py-2 px-4 rounded-lg hover:bg-[var(--brand-yellow)] hover:text-black transition-colors"
+              >
+                Learn More
+              </button>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl text-center flex flex-col items-center fade-in-up"
+              style="transition-delay: 400ms"
+            >
+              <div class="text-2xl font-bold text-[var(--brand-yellow)]">
+                OCT
+              </div>
+              <div class="text-5xl font-extrabold">25</div>
+              <h3 class="text-xl font-bold mt-4">Guest Speaker: Tech Lead</h3>
+              <p class="text-gray-400 mt-2 flex-grow">
+                Insights from a senior developer at a top tech company.
+              </p>
+              <button
+                class="mt-4 w-full bg-transparent border-2 border-[var(--brand-yellow)] text-[var(--brand-yellow)] font-bold py-2 px-4 rounded-lg hover:bg-[var(--brand-yellow)] hover:text-black transition-colors"
+              >
+                Learn More
+              </button>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl text-center flex flex-col items-center fade-in-up"
+              style="transition-delay: 600ms"
+            >
+              <div class="text-2xl font-bold text-[var(--brand-yellow)]">
+                NOV
+              </div>
+              <div class="text-5xl font-extrabold">09</div>
+              <h3 class="text-xl font-bold mt-4">Project Showcase</h3>
+              <p class="text-gray-400 mt-2 flex-grow">
+                Members present their latest personal and group projects.
+              </p>
+              <button
+                class="mt-4 w-full bg-transparent border-2 border-[var(--brand-yellow)] text-[var(--brand-yellow)] font-bold py-2 px-4 rounded-lg hover:bg-[var(--brand-yellow)] hover:text-black transition-colors"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Spotlight Section -->
+      <section id="spotlight" class="py-24 lg:py-40 bg-black/20 section-glow">
+        <div class="container mx-auto px-6">
+          <h2
+            class="text-center text-4xl lg:text-5xl font-bold mb-16 fade-in-up"
+          >
+            Community
+            <span class="text-[var(--brand-yellow)] text-glow">Spotlight</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl flex items-center space-x-6 fade-in-up"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2070&auto=format&fit=crop"
+                alt="User Avatar"
+                class="w-24 h-24 rounded-full object-cover border-2 border-[var(--brand-yellow)]"
+              />
+              <div>
+                <h3 class="text-xl font-bold">Jasmine Kaur</h3>
+                <p class="text-[var(--brand-yellow)]">Hackathon '25 Winner</p>
+              </div>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl flex items-center space-x-6 fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop"
+                alt="User Avatar"
+                class="w-24 h-24 rounded-full object-cover border-2 border-[var(--brand-yellow)]"
+              />
+              <div>
+                <h3 class="text-xl font-bold">Leo Martinez</h3>
+                <p class="text-[var(--brand-yellow)]">
+                  Top Project Contributor
+                </p>
+              </div>
+            </div>
+            <div
+              class="glass-card card-hover-effect p-6 rounded-xl flex items-center space-x-6 fade-in-up"
+              style="transition-delay: 400ms"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1972&auto=format&fit=crop"
+                alt="User Avatar"
+                class="w-24 h-24 rounded-full object-cover border-2 border-[var(--brand-yellow)]"
+              />
+              <div>
+                <h3 class="text-xl font-bold">Samira Chen</h3>
+                <p class="text-[var(--brand-yellow)]">
+                  Community Mentor of the Year
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Section -->
+      <section id="team" class="py-24 lg:py-40 section-glow">
+        <h2 class="text-center text-4xl lg:text-5xl font-bold mb-20 fade-in-up">
+          Meet The
+          <span class="text-[var(--brand-yellow)] text-glow">Core Team</span>
+        </h2>
+        <div class="team-carousel-container">
+          <div class="team-carousel">
+            <div class="flex space-x-12 px-6">
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1780&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Alex Johnson</h3>
+                <p class="text-[var(--brand-yellow)]">Programming Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Maria Garcia</h3>
+                <p class="text-[var(--brand-yellow)]">Design Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Chen Wei</h3>
+                <p class="text-[var(--brand-yellow)]">Education Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Priya Sharma</h3>
+                <p class="text-[var(--brand-yellow)]">Secretary</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=1780&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">David Miller</h3>
+                <p class="text-[var(--brand-yellow)]">Co-Secretary</p>
+              </div>
+            </div>
+            <div class="flex space-x-12 px-6">
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1780&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Alex Johnson</h3>
+                <p class="text-[var(--brand-yellow)]">Programming Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Maria Garcia</h3>
+                <p class="text-[var(--brand-yellow)]">Design Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Chen Wei</h3>
+                <p class="text-[var(--brand-yellow)]">Education Lead</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">Priya Sharma</h3>
+                <p class="text-[var(--brand-yellow)]">Secretary</p>
+              </div>
+              <div
+                class="flex-shrink-0 w-64 text-center group team-member-card"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=1780&auto=format&fit=crop"
+                  class="w-40 h-40 mx-auto rounded-full object-cover border-4 border-gray-700 group-hover:border-[var(--brand-yellow)] transition-colors"
+                />
+                <h3 class="text-xl font-bold mt-4">David Miller</h3>
+                <p class="text-[var(--brand-yellow)]">Co-Secretary</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="py-24 lg:py-40 bg-black/20 section-glow">
+        <div class="container mx-auto px-6">
+          <h2
+            class="text-center text-4xl lg:text-5xl font-bold mb-16 fade-in-up"
+          >
+            Frequently Asked
+            <span class="text-[var(--brand-yellow)] text-glow">Questions</span>
+          </h2>
+          <div class="max-w-3xl mx-auto space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="glass-card rounded-lg fade-in-up">
+              <button
+                class="accordion-button w-full flex justify-between items-center text-left text-xl font-bold p-6"
+              >
+                <span>What experience level is required to join?</span>
+                <svg
+                  class="w-6 h-6 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <p class="px-6 pb-6 text-gray-300">
+                  CIPHER welcomes students of all skill levels, from absolute
+                  beginners to experienced coders. Our community is built on
+                  collaborative learning, and we have resources and projects
+                  suitable for everyone.
+                </p>
+              </div>
+            </div>
+            <!-- FAQ Item 2 -->
+            <div class="glass-card rounded-lg fade-in-up">
+              <button
+                class="accordion-button w-full flex justify-between items-center text-left text-xl font-bold p-6"
+              >
+                <span>Is there a membership fee?</span>
+                <svg
+                  class="w-6 h-6 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <p class="px-6 pb-6 text-gray-300">
+                  No, membership in CIPHER is completely free for all students.
+                  Our goal is to make technology education accessible to
+                  everyone.
+                </p>
+              </div>
+            </div>
+            <!-- FAQ Item 3 -->
+            <div class="glass-card rounded-lg fade-in-up">
+              <button
+                class="accordion-button w-full flex justify-between items-center text-left text-xl font-bold p-6"
+              >
+                <span>How often do you hold events?</span>
+                <svg
+                  class="w-6 h-6 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <p class="px-6 pb-6 text-gray-300">
+                  We host a variety of events throughout the semester, including
+                  weekly workshops, bi-weekly project meetups, and at least one
+                  major hackathon or competition each term. Check our events
+                  page for the latest schedule.
+                </p>
+              </div>
+            </div>
+            <!-- FAQ Item 4 -->
+            <div class="glass-card rounded-lg fade-in-up">
+              <button
+                class="accordion-button w-full flex justify-between items-center text-left text-xl font-bold p-6"
+              >
+                <span>How can I get involved in projects?</span>
+                <svg
+                  class="w-6 h-6 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <p class="px-6 pb-6 text-gray-300">
+                  Project onboarding sessions are held at the beginning of each
+                  month. You can also join our Discord server and check out the
+                  #projects channel to see what teams are currently looking for
+                  members.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section id="testimonials" class="py-24 lg:py-40 section-glow">
+        <div class="container mx-auto px-6 text-center">
+          <h2 class="text-4xl lg:text-5xl font-bold mb-16 fade-in-up">
+            What Our
+            <span class="text-[var(--brand-yellow)] text-glow"
+              >Members Say</span
+            >
+          </h2>
+          <div
+            class="max-w-3xl mx-auto glass-card card-hover-effect rounded-xl p-10 fade-in-up"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1567532939604-b6b-5b0db2604?q=80&w=1974&auto=format&fit=crop"
+              class="w-24 h-24 rounded-full mx-auto border-4 border-gray-800 object-cover"
+              alt="Testimonial author"
+            />
+            <p class="text-xl lg:text-2xl italic text-white mt-6">
+              "Joining CIPHER was a game-changer. The hands-on workshops and
+              mentorship gave me the confidence to land my first tech
+              internship."
+            </p>
+            <footer class="mt-6 font-bold text-lg text-gray-400">
+              — Sarah Lee, Member
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- Get in Touch Section -->
+      <section
+        id="get-in-touch"
+        class="py-24 lg:py-40 bg-black/20 section-glow"
+      >
+        <div class="container mx-auto px-6 text-center">
+          <h2 class="text-4xl lg:text-5xl font-bold fade-in-up">
+            Ready to Start Your
+            <span class="text-[var(--brand-yellow)] text-glow">Journey?</span>
+          </h2>
+          <p
+            class="text-lg text-gray-300 mt-4 max-w-2xl mx-auto fade-in-up"
+            style="transition-delay: 200ms"
+          >
+            Join our community today and take the next step in your tech career.
+            Connect with us on social media or send us an email.
+          </p>
+          <div class="mt-8 fade-in-up" style="transition-delay: 400ms">
+            <button
+              class="bg-[var(--brand-yellow)] text-[var(--brand-dark)] font-bold py-4 px-10 rounded-lg text-xl hover:bg-yellow-300 transition-colors text-glow"
+            >
+              Join The Community
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black/40 py-20">
+      <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <a
+            href="#home"
+            class="text-3xl font-bold text-[var(--brand-yellow)] font-mono text-glow"
+            >{C!PHER}</a
+          >
+          <p class="mt-4 text-gray-400 max-w-sm">
+            Unlock your potential in the world of technology. Learn, build, and
+            grow with us.
+          </p>
+          <div class="mt-6 space-y-2">
+            <p class="text-gray-400">
+              Email:
+              <a
+                href="mailto:contact@cipherclub.com"
+                class="hover:text-[var(--brand-yellow)]"
+                >contact@cipherclub.com</a
+              >
+            </p>
+            <p class="text-gray-400">
+              Phone:
+              <a href="tel:+1234567890" class="hover:text-[var(--brand-yellow)]"
+                >+1 (234) 567-890</a
+              >
+            </p>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold">Quick Links</h4>
+          <ul class="mt-4 space-y-2">
+            <li>
+              <a
+                href="#about"
+                class="text-gray-400 hover:text-[var(--brand-yellow)]"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a
+                href="#path"
+                class="text-gray-400 hover:text-[var(--brand-yellow)]"
+                >Journey</a
+              >
+            </li>
+            <li>
+              <a
+                href="#events"
+                class="text-gray-400 hover:text-[var(--brand-yellow)]"
+                >Events</a
+              >
+            </li>
+            <li>
+              <a
+                href="#spotlight"
+                class="text-gray-400 hover:text-[var(--brand-yellow)]"
+                >Community</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold">Follow Us</h4>
+          <div class="flex space-x-4 mt-4">
+            <a href="#" class="text-gray-400 hover:text-[var(--brand-yellow)]"
+              ><i data-feather="github"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-[var(--brand-yellow)]"
+              ><i data-feather="linkedin"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-[var(--brand-yellow)]"
+              ><i data-feather="twitter"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-[var(--brand-yellow)]"
+              ><i data-feather="instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500"
+      >
+        &copy; 2025 {C!PHER} Club. All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div
+      id="login-modal"
+      class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 pointer-events-none transition-opacity duration-300"
+    >
+      <div
+        id="login-modal-content"
+        class="bg-gray-900 rounded-lg p-8 w-full max-w-md relative border border-gray-700 transform scale-95 transition-all duration-300"
+      >
+        <button
+          id="close-login-modal"
+          class="absolute top-4 right-4 text-gray-500 hover:text-white"
+        >
+          <i data-feather="x"></i>
+        </button>
+        <div id="login-form">
+          <h2 class="text-3xl font-bold text-center text-[var(--brand-yellow)]">
+            Welcome Back
+          </h2>
+          <form class="mt-8 space-y-6">
+            <div>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--brand-yellow)]"
+                placeholder="Email address"
+              />
+            </div>
+            <div>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--brand-yellow)]"
+                placeholder="Password"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3 px-4 bg-[var(--brand-yellow)] text-[var(--brand-dark)] font-bold rounded-md hover:bg-yellow-300 transition-colors"
+            >
+              Sign in
+            </button>
+          </form>
+          <p class="mt-6 text-center text-gray-400">
+            Not a member?
+            <button
+              id="show-register-form"
+              class="font-medium text-[var(--brand-yellow)] hover:underline"
+            >
+              Register now
+            </button>
+          </p>
+        </div>
+        <div id="register-form" class="hidden">
+          <h2 class="text-3xl font-bold text-center text-[var(--brand-yellow)]">
+            Join {C!PHER}
+          </h2>
+          <form class="mt-8 space-y-6">
+            <div>
+              <input
+                name="reg-email"
+                type="email"
+                required
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--brand-yellow)]"
+                placeholder="Email address"
+              />
+            </div>
+            <div>
+              <input
+                name="reg-password"
+                type="password"
+                required
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--brand-yellow)]"
+                placeholder="Password"
+              />
+            </div>
+            <div>
+              <input
+                name="reg-confirm-password"
+                type="password"
+                required
+                class="w-full px-4 py-3 rounded-md bg-gray-800 border-gray-700 focus:outline-none focus:ring-2 focus:ring-[var(--brand-yellow)]"
+                placeholder="Confirm Password"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3 px-4 bg-[var(--brand-yellow)] text-[var(--brand-dark)] font-bold rounded-md hover:bg-yellow-300 transition-colors"
+            >
+              Create Account
+            </button>
+          </form>
+          <p class="mt-6 text-center text-gray-400">
+            Already have an account?
+            <button
+              id="show-login-form"
+              class="font-medium text-[var(--brand-yellow)] hover:underline"
+            >
+              Sign in
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <!-- App Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        feather.replace();
+
+        // --- Interactive Plexus Network Hero Animation ---
+        function initHeroAnimation() {
+          const canvas = document.getElementById("hero-canvas");
+          if (!canvas) return;
+          const ctx = canvas.getContext("2d");
+          let animationFrameId;
+
+          let particles = [];
+          const mouse = { x: null, y: null, radius: 100 };
+
+          function setup() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+              let size = Math.random() * 2 + 1;
+              let x = Math.random() * (canvas.width - size * 2) + size;
+              let y = Math.random() * (canvas.height - size * 2) + size;
+              let directionX = Math.random() * 0.4 - 0.2;
+              let directionY = Math.random() * 0.4 - 0.2;
+              particles.push({ x, y, directionX, directionY, size });
+            }
+          }
+
+          function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+              let p = particles[i];
+
+              // Mouse interaction
+              if (mouse.x && mouse.y) {
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                  const forceDirectionX = dx / distance;
+                  const forceDirectionY = dy / distance;
+                  const maxDistance = mouse.radius;
+                  const force = (maxDistance - distance) / maxDistance;
+                  const directionX = forceDirectionX * force * 0.5;
+                  const directionY = forceDirectionY * force * 0.5;
+                  p.x -= directionX;
+                  p.y -= directionY;
+                }
+              }
+
+              p.x += p.directionX;
+              p.y += p.directionY;
+              if (p.x + p.size > canvas.width || p.x - p.size < 0)
+                p.directionX = -p.directionX;
+              if (p.y + p.size > canvas.height || p.y - p.size < 0)
+                p.directionY = -p.directionY;
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255, 217, 0, 0.7)";
+              ctx.fill();
+            }
+            connect();
+            animationFrameId = requestAnimationFrame(animate);
+          }
+
+          function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particles.length; a++) {
+              for (let b = a; b < particles.length; b++) {
+                let distance = Math.sqrt(
+                  (particles[a].x - particles[b].x) *
+                    (particles[a].x - particles[b].x) +
+                    (particles[a].y - particles[b].y) *
+                      (particles[a].y - particles[b].y)
+                );
+                if (distance < 120) {
+                  opacityValue = 1 - distance / 120;
+                  ctx.strokeStyle = `rgba(68, 0, 204, ${opacityValue})`;
+                  ctx.lineWidth = 1;
+                  ctx.beginPath();
+                  ctx.moveTo(particles[a].x, particles[a].y);
+                  ctx.lineTo(particles[b].x, particles[b].y);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          window.addEventListener("mousemove", (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          });
+          window.addEventListener("mouseout", () => {
+            mouse.x = null;
+            mouse.y = null;
+          });
+
+          window.addEventListener("resize", () => {
+            cancelAnimationFrame(animationFrameId);
+            setup();
+            animate();
+          });
+
+          setup();
+          animate();
+        }
+        initHeroAnimation();
+
+        // --- Dynamic Mouse Spotlight ---
+        const spotlight = document.getElementById("mouse-spotlight");
+        window.addEventListener("mousemove", (e) => {
+          spotlight.style.setProperty("--mouse-x", e.clientX + "px");
+          spotlight.style.setProperty("--mouse-y", e.clientY + "px");
+        });
+
+        // --- GSAP Hover Effect for Cards ---
+        const cards = document.querySelectorAll(".card-hover-effect");
+        cards.forEach((card) => {
+          gsap.set(card, {
+            y: 0,
+            boxShadow: "0 0 0px 0px rgba(68, 0, 204, 0)",
+            borderColor: "rgba(255, 255, 255, 0.1)",
+          });
+
+          card.addEventListener("mouseenter", () => {
+            gsap.to(card, {
+              y: -8,
+              boxShadow: "0 0 25px 5px rgba(68, 0, 204, 0.3)",
+              borderColor: "rgba(68, 0, 204, 0.5)",
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+
+          card.addEventListener("mouseleave", () => {
+            gsap.to(card, {
+              y: 0,
+              boxShadow: "0 0 0px 0px rgba(68, 0, 204, 0)",
+              borderColor: "rgba(255, 255, 255, 0.1)",
+              duration: 0.3,
+              ease: "power2.out",
+            });
+          });
+        });
+
+        // --- Animated Background Elements ---
+        function initBackgroundAnimations() {
+          const container = document.getElementById("background-animations");
+          const shapeCount = 20;
+          const charTypes = ["&lt;/&gt;", "[]", "{}", "()", "1", "0"];
+
+          for (let i = 0; i < shapeCount; i++) {
+            const shape = document.createElement("div");
+            if (Math.random() > 0.4) {
+              shape.classList.add("bg-shape");
+              shape.innerHTML =
+                charTypes[Math.floor(Math.random() * charTypes.length)];
+              shape.style.fontSize = `${gsap.utils.random(0.8, 3.5)}rem`; // More size variation
+            } else {
+              shape.classList.add("bg-shape", "diamond");
+            }
+
+            container.appendChild(shape);
+            animateShape(shape);
+          }
+        }
+
+        function animateShape(shape) {
+          // 1. Set initial random position and fade in slowly
+          gsap.set(shape, {
+            x: gsap.utils.random(0, window.innerWidth),
+            y: gsap.utils.random(0, window.innerHeight),
+            scale: gsap.utils.random(0.5, 1.2),
+            rotation: gsap.utils.random(0, 360),
+            opacity: 0,
+          });
+
+          gsap.to(shape, {
+            opacity: gsap.utils.random(0.05, 0.15),
+            duration: gsap.utils.random(1, 4), // Faster appearance (was 5-10 seconds)
+            ease: "power1.inOut",
+            onComplete: moveAndFade,
+          });
+
+          function moveAndFade() {
+            // 2. Move continuously at a slightly faster speed
+            gsap.to(shape, {
+              x: `+=${gsap.utils.random(-200, 200)}`,
+              y: `+=${gsap.utils.random(-200, 200)}`,
+              rotation: `+=${gsap.utils.random(-90, 90)}`,
+              duration: gsap.utils.random(18, 25), // Slightly faster
+              ease: "none",
+              onComplete: () => {
+                const bounds = shape.getBoundingClientRect();
+                // If way off screen, reset to a new random position
+                if (
+                  bounds.right < -200 ||
+                  bounds.left > window.innerWidth + 200 ||
+                  bounds.bottom < -200 ||
+                  bounds.top > window.innerHeight + 200
+                ) {
+                  gsap.set(shape, {
+                    x: gsap.utils.random(0, window.innerWidth),
+                    y: gsap.utils.random(0, window.innerHeight),
+                  });
+                }
+                moveAndFade(); // Loop the animation
+              },
+            });
+          }
+        }
+
+        initBackgroundAnimations();
+
+        // --- Scroll-triggered Animations ---
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        document
+          .querySelectorAll(".fade-in-up")
+          .forEach((el) => observer.observe(el));
+
+        // --- Sticky Header Background Change ---
+        const header = document.getElementById("header");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            header.classList.add("bg-black/50", "backdrop-blur-sm");
+          } else {
+            header.classList.remove("bg-black/50", "backdrop-blur-sm");
+          }
+        });
+
+        // --- FAQ Accordion Logic ---
+        const accordionButtons = document.querySelectorAll(".accordion-button");
+        accordionButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const content = button.nextElementSibling;
+            const svg = button.querySelector("svg");
+
+            if (content.style.maxHeight) {
+              content.style.maxHeight = null;
+              svg.style.transform = "rotate(0deg)";
+            } else {
+              document
+                .querySelectorAll(".accordion-content")
+                .forEach((c) => (c.style.maxHeight = null));
+              document
+                .querySelectorAll(".accordion-button svg")
+                .forEach((s) => (s.style.transform = "rotate(0deg)"));
+
+              content.style.maxHeight = content.scrollHeight + "px";
+              svg.style.transform = "rotate(180deg)";
+            }
+          });
+        });
+
+        // --- Mobile Menu & Modal Logic ---
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const closeMobileMenuButton =
+          document.getElementById("close-mobile-menu");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileNavLinks = document.querySelectorAll(
+          ".mobile-nav-link, #login-register-btn-mobile"
+        );
+        const openMenu = () => {
+          mobileMenu.classList.remove("hidden");
+          setTimeout(
+            () =>
+              mobileMenu.classList.remove("opacity-0", "pointer-events-none"),
+            10
+          );
+        };
+        const closeMenu = () => {
+          mobileMenu.classList.add("opacity-0", "pointer-events-none");
+          setTimeout(() => mobileMenu.classList.add("hidden"), 300);
+        };
+        mobileMenuButton.addEventListener("click", openMenu);
+        closeMobileMenuButton.addEventListener("click", closeMenu);
+        mobileNavLinks.forEach((link) =>
+          link.addEventListener("click", closeMenu)
+        );
+
+        const loginModal = document.getElementById("login-modal");
+        const loginModalContent = document.getElementById(
+          "login-modal-content"
+        );
+        const openModalBtns = document.querySelectorAll(
+          "#login-register-btn-desktop, #login-register-btn-mobile, #get-in-touch button"
+        );
+        const closeModalBtn = document.getElementById("close-login-modal");
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+        const showRegisterBtn = document.getElementById("show-register-form");
+        const showLoginBtn = document.getElementById("show-login-form");
+        const openModal = () => {
+          loginModal.classList.remove("hidden");
+          setTimeout(() => {
+            loginModal.classList.remove("opacity-0", "pointer-events-none");
+            loginModalContent.classList.remove("scale-95");
+          }, 10);
+        };
+        const closeModal = () => {
+          loginModalContent.classList.add("scale-95");
+          loginModal.classList.add("opacity-0", "pointer-events-none");
+          setTimeout(() => loginModal.classList.add("hidden"), 300);
+        };
+        openModalBtns.forEach((btn) =>
+          btn.addEventListener("click", openModal)
+        );
+        closeModalBtn.addEventListener("click", closeModal);
+        loginModal.addEventListener("click", (e) => {
+          if (e.target === loginModal) closeModal();
+        });
+        showRegisterBtn.addEventListener("click", () => {
+          loginForm.classList.add("hidden");
+          registerForm.classList.remove("hidden");
+        });
+        showLoginBtn.addEventListener("click", () => {
+          registerForm.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
